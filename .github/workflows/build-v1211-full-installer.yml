@@ -218,6 +218,25 @@ jobs:
           }
           Write-Host 'PowerShell components parse and the Inno package references the Delete-key shortcut consistently.'
 
+      - name: Exercise FusionFix dispatch and optional NR failure handling
+        shell: powershell
+        run: |
+          $ErrorActionPreference='Stop'
+          $dir=Join-Path $env:RUNNER_TEMP 'Mock GTA IV'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          New-Item -ItemType File -Path (Join-Path $dir 'GTAIV.exe') | Out-Null
+          Copy-Item installer/payload/Run-Scaling-Action-v1.2.11.ps1 "$dir/action.ps1"
+          Set-Content "$dir/Install-Latest-FusionFix.ps1" 'param($Game,$ResultFile); Set-Content -LiteralPath $ResultFile -Value "fusion-only"; exit 0'
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$dir/action.ps1" -Action UPDATE_FUSIONFIX -Game $dir -RuntimePackage unused -ReShadePatch unused -ResultFile "$dir/result.txt"
+          if($LASTEXITCODE -ne 0 -or (Get-Content "$dir/result.txt") -ne 'fusion-only'){throw 'FusionFix routing failed'}
+          $source=Get-Content "$dir/action.ps1" -Raw
+          $start=$source.IndexOf('$nrStatus=')
+          $end=$source.IndexOf('$receipt=@(', $start)
+          function Invoke-NrUpdate {throw 'Simulated offline updater'}
+          $gpu=@{Series=40}
+          . ([scriptblock]::Create($source.Substring($start,$end-$start)))
+          if($nrStatus -ne 'update-failed'){throw 'Missing NR warning'}
+
       - name: Install Inno Setup
         shell: pwsh
         run: |
