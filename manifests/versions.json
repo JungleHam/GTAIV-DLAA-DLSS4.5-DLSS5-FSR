@@ -154,13 +154,26 @@
       "release_archive_sha256_reference": "2e44e81e691e75e532b9b7babc278a12615cb7f0fd9ef854da50e6ef17b272f4"
     },
     "lumenitefx": {
-      "source_repository": "https://github.com/umar-afzaal/LumeniteFX",
+      "source_repository": "https://github.com/lumenitefx/LumeniteFX",
       "commit": "f8cbbb4eccfcb7adf0d74bb358ba349272e3c1e9",
       "user_supplied_official_archive": false,
-      "expected_archive_sha256": "572fefb20d466afe50998e16996b4833bec675264485c99fe768a2337636e756",
       "installer_instruction": "Downloaded automatically from the pinned GitHub commit and verified before installation.",
-      "download_mode": "automatic via GitHub API pinned commit",
-      "archive_source": "GitHub API zipball for pinned commit"
+      "download_mode": "Official raw files at pinned commit, verified individually",
+      "sha256": {
+        "Shaders/include/lumenite_Compute.fxh": "736e3f39fc0c48a405c4d10b0d158502009db940e2673ff778e6b919d3c1a55f",
+        "Shaders/lumenite_AnamorphicBloom.fx": "cbb145eadd884c8d2c903e51f85103eb2317677612fa7cfe6f2f6a9929aae3ee",
+        "Shaders/include/lumenite_Helpers.fxh": "8826d613944be27e14095982b20098fff6d45e91c7d4028473c2f5b784c80028",
+        "Shaders/lumenite_SSSR.fx": "d372bb671ba69e5cd95eb7f36ad8281f0c150cfc32eb5ada3895810a16543dd4",
+        "Shaders/include/lumenite_ColorManagement.fxh": "116d3c41cd48f7787a2ed87eefc65fb2d9083fc1ab609766a3fbcca3e62649a6",
+        "Shaders/lumenite_LSAO.fx": "620d01d7f7d011edcd23be478c1688c2fc547a7670e34803b942c5fb7b32eed5",
+        "Shaders/lumenite_Kernel.fx": "dc44d101c568a8492606884037c86059a31b844fd5e144e733fb70dabc91f25c",
+        "Shaders/lumenite_QuantAO.fx": "8deb70e440e1cd94a34c48f14554a23631ce5cad713b0fefef5b544974ca47c1",
+        "Shaders/lumenite_RTAO.fx": "6edf4fff7a85afb8d417546b791b21b563a3189143ecea089a4cb2fb1b42f5f9",
+        "Shaders/include/lumenite_Projections.fxh": "709ec414649b74e573ca0f12a5ef25998d332238f7cab14a3d91053c8d388cab",
+        "Shaders/lumenite_QuantMotion.fx": "4a27b2f3676cd836e460be3bb7a094cbf7ddd74e29b19d88ff7381066fcb94d8",
+        "Shaders/lumenite_TRAA.fx": "2d9261686a83131af838692bf7273d24a85ead8d9047f943d1227757608ecd4e",
+        "Textures/lumenite_bluenoise256.png": "2ad9e5b0bd28ddff569dbd756a551fe8e681b67eb72a83bb027434e1be24122b"
+      }
     },
     "nvngx_dlss": {
       "product": "DLSS 4.5 Super Resolution / DLAA runtime",
